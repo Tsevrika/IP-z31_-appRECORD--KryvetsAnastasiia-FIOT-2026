@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Звіти з лабораторних робіт</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="header-main">
+        ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. BACKEND
+
+        <div id="photo">
+            <img src="me.jpg" alt="Фото студентки">
+        </div>
+    </div>
+
+    <div class="sub-header">
+        Виконавець: студент групи ІП-з31 — <b>Кривець Анастасія</b>
+    </div>
+
+    <div class="top-buttons">
+        <a href="index.html">Посилання</a>
+        <a href="lab1.html">Лабораторна №1</a>
+        <a href="lab2.html">Лабораторна №2</a>
+        <a href="lab3.html">Лабораторна №3</a>
+        <a href="lab4.html">Лабораторна №4</a>
+        <a href="lab5.html">Лабораторна №5</a>
+        <a href="lab6.html">Лабораторна №6</a>
+    </div>
+
+    <div class="layout">
+
+        <div class="menu">
+            <a onclick="openTab('tab0')">Посилання</a>
+            <a onclick="openTab('tab1')">Тема, мета, завдання</a>
+            <a onclick="openTab('tab2')">Структура проєкту</a>
+            <a onclick="openTab('tab3')">Безпека API</a>
+            <a onclick="openTab('tab4')">Кешування та оптимізація</a>
+            <a onclick="openTab('tab5')">Тестування</a>
+            <a onclick="openTab('tab6')">Висновок</a>
+        </div>
+        <div class="content">
+            <div id="tab0" class="tab active">
+                <h3>Посилання:</h3>
+                            <ul>
+                                <p><a href="https://github.com/Tsevrika/IP-z31_WebBE-KryvetsAnnastasiia-FIOT-2026/tree/my/lab5">
+                                Репозиторій з лабораторною роботою
+                                </a></p>
+                                <p><a href="https://github.com/Tsevrika/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2026/blob/my/lab5.html">
+                                Звітний документ репозиторій
+                                </a></p>
+                                <p><a href="https://tsevrika.github.io/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2026/lab5.html">
+                                Звітний документ (live)
+                                </a></p>
+                            </ul>
+
+            </div>
+            <div id="tab1" class="tab">
+                <h2>Тема</h2>
+                <p><b>Безпека та продуктивність серверних додатків. Безпека Node.js-додатків. Оптимізація запитів і кешування. Тестування API.</b></p>
+
+                <h2>Мета роботи</h2>
+                <p>Метою лабораторної роботи є створення захищеного backend-застосунку на Node.js та Express, реалізація механізмів автентифікації, кешування, оптимізації запитів і тестування API.</p>
+
+                <h2>Основні завдання</h2>
+                <ul>
+                    <li>створити REST API на Node.js та Express;</li>
+                    <li>реалізувати захист API за допомогою Helmet, rate-limit та валідації даних;</li>
+                    <li>додати JWT-автентифікацію користувачів;</li>
+                    <li>реалізувати кешування відповідей;</li>
+                    <li>оптимізувати один із маршрутів API;</li>
+                    <li>створити Swagger-документацію;</li>
+                    <li>виконати автоматизоване та навантажувальне тестування;</li>
+                    <li>підготувати Docker-контейнеризацію застосунку.</li>
+                </ul>
+            </div>
+
+            <div id="tab2" class="tab">
+                <h2>Структура проєкту</h2>
+                <p>У ході роботи було створено серверний застосунок для роботи з рецептами та користувачами.</p>
+
+                <pre><code>lab5/
+├── config/
+├── middleware/
+├── models/
+├── public/
+├── routes/
+├── utils/
+├── artillery.yml
+├── Dockerfile
+├── server.js
+├── server.test.js
+└── swagger.js</code></pre>
+            </div>
+
+            <div id="tab3" class="tab">
+                <h2>Реалізація безпеки API</h2>
+
+                <table>
+                    <tr><th>Засіб</th><th>Призначення</th></tr>
+                    <tr><td>Helmet</td><td>Додає безпечні HTTP-заголовки</td></tr>
+                    <tr><td>express-rate-limit</td><td>Обмежує кількість запитів</td></tr>
+                    <tr><td>bcrypt</td><td>Хешує паролі користувачів</td></tr>
+                    <tr><td>JWT</td><td>Забезпечує автентифікацію</td></tr>
+                    <tr><td>express-validator</td><td>Перевіряє вхідні дані</td></tr>
+                </table>
+
+                <p>Після входу користувач отримує JWT-токен, який використовується для доступу до захищених маршрутів.</p>
+            </div>
+
+            <div id="tab4" class="tab">
+                <h2>Кешування та оптимізація</h2>
+                <p>Кешування використовується для зменшення кількості повторних звернень до бази даних.</p>
+
+                <pre><code>GET /api/recipes?page=1&limit=10</code></pre>
+
+                <ul>
+                    <li>менше навантаження на базу даних;</li>
+                    <li>швидша відповідь сервера;</li>
+                    <li>зручна робота з великим обсягом даних;</li>
+                    <li>краща масштабованість API.</li>
+                </ul>
+            </div>
+
+            <div id="tab5" class="tab">
+                <h2>Тестування API</h2>
+                <p>Тестування проводилося за допомогою Postman, Jest, Supertest та Artillery.</p>
+
+                <pre><code>POST /api/auth/register
+{
+    "name": "Anastasiia",
+    "email": "user@example.com",
+    "password": "12345678"
+}</code></pre>
+
+                <pre><code>POST /api/auth/login
+{
+    "email": "user@example.com",
+    "password": "12345678"
+}</code></pre>
+
+                <pre><code>GET /api/recipes
+Authorization: Bearer &lt;JWT_TOKEN&gt;</code></pre>
+
+                <pre><code>artillery run artillery.yml</code></pre>
+            </div>
+
+            <div id="tab6" class="tab">
+                <h2>Висновок</h2>
+                <p>У результаті виконання лабораторної роботи було створено backend-застосунок на Node.js та Express. Реалізовано REST API, JWT-автентифікацію, хешування паролів, захист HTTP-заголовків, rate limiting, валідацію даних, кешування, Swagger-документацію, Docker-контейнеризацію та тестування API.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(id) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+
+            document.querySelectorAll('.side-menu a').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

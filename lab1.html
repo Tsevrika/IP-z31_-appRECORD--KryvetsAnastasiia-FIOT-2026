@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Звіти з лабораторних робіт</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="header-main">
+        ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. BACKEND
+
+        <div id="photo">
+            <img src="me.jpg" alt="Фото студентки">
+        </div>
+    </div>
+
+    <div class="sub-header">
+        Виконавець: студент групи ІП-з31 — <b>Кривець Анастасія</b>
+    </div>
+
+    <div class="top-buttons">
+        <a href="index.html">Посилання</a>
+        <a href="lab1.html">Лабораторна №1</a>
+        <a href="lab2.html">Лабораторна №2</a>
+        <a href="lab3.html">Лабораторна №3</a>
+        <a href="lab4.html">Лабораторна №4</a>
+        <a href="lab5.html">Лабораторна №5</a>
+        <a href="lab6.html">Лабораторна №6</a>
+    </div>
+
+    <div class="layout">
+
+        <div class="menu">
+            <a onclick="openTab('tab0')">Посилання</a>
+            <a onclick="openTab('tab1')">Тема, актуальність теми, мета</a>
+            <a onclick="openTab('tab2')">Об’єкт та предмет роботи</a>
+            <a onclick="openTab('tab3')">Бізнес-логіка системи</a>
+            <a onclick="openTab('tab4')">Функціональні вимоги</a>
+            <a onclick="openTab('tab5')">Нефункціональні вимоги</a>
+            <a onclick="openTab('tab6')">Use-case діаграма</a>
+            <a onclick="openTab('tab7')">ER-діаграма системи</a>
+            <a onclick="openTab('tab8')">Опис структури інтерфейсу</a>
+            <a onclick="openTab('tab9')">Адаптивність інтерфейсу</a>
+            <a onclick="openTab('tab10')">Висновки</a>
+            <a onclick="openTab('tab11')">Лабораторна 1.2</a>
+
+        </div>
+
+        <div class="content">
+            <div id="tab0" class="tab active">
+                <h3>Посилання:</h3>
+                            <ul>
+                                <p><a href="https://github.com/Tsevrika/IP-z31_WebBE-KryvetsAnnastasiia-FIOT-2026/tree/my/lab1.1">
+                                <p><a href="https://github.com/Tsevrika/IP-z31_WebBE-KryvetsAnnastasiia-FIOT-2026/tree/my/lab1.2"></a>
+                                Репозиторій з лабораторною роботою
+                                </a></p>
+                                <p><a href="https://github.com/Tsevrika/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2026/blob/my/lab1.html">
+                                Звітний документ репозиторій
+                                </a></p>
+                                <p><a href="https://tsevrika.github.io/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2026/lab1.html">
+                                Звітний документ (live)
+                                </a></p>
+                            </ul>
+
+            </div>
+
+            <div id="tab1" class="tab">
+                <h2>Тема, актуальність теми, мета</h2>
+
+                <p><b>Тема:</b> Система керування рецептами Recipe Manager</p>
+                
+                <p><b>Актуальність теми</b> 
+                    У сучасному світі цифрові технології активно використовуються для автоматизації повсякденних процесів. Однією з популярних сфер застосування вебтехнологій є створення інформаційних систем для зберігання та керування рецептами. Багато користувачів стикаються з проблемою зручного зберігання великої кількості рецептів, швидкого пошуку потрібної страви та організації кулінарної інформації.
+                    Розроблення адаптивного вебзастосунку для керування рецептами є актуальним, оскільки дозволяє забезпечити доступ до інформації з різних пристроїв: комп’ютерів, планшетів і смартфонів. Використання сучасних технологій HTML, CSS та JavaScript забезпечує створення зручного, швидкого та інтерактивного інтерфейсу.</p>
+
+                <p><b>Мета роботи:</b> 
+                    Метою роботи є розроблення адаптивного вебзастосунку для зберігання, перегляду та додавання рецептів із використанням сучасних вебтехнологій HTML, CSS та JavaScript.</p>
+            </div>
+
+            <div id="tab2" class="tab">
+                <h2>Об’єкт та предмет роботи</h2>
+
+                <p><b>Об’єкт роботи</b>Об’єктом роботи є вебзастосунок для керування кулінарними рецептами.</p>
+
+                <p><b>Предмет роботи</b>Предметом роботи є методи та засоби розроблення адаптивних вебінтерфейсів із використанням HTML, CSS та JavaScript.</p>
+            </div>
+
+            <div id="tab3" class="tab">
+                <h2>Бізнес-логіка системи</h2>
+
+                <p>Бізнес-логіка системи полягає у забезпеченні можливості зберігання, перегляду та додавання кулінарних рецептів.</p>
+
+                <p>Основні правила роботи системи:</p>
+
+                <ul>
+                    <li>користувач може переглядати список рецептів;</li>
+                    <li>користувач може додавати нові рецепти через форму;</li>
+                    <li>селектори ідентифікаторів;</li>
+                    <li>кожен рецепт містить назву, опис, інгредієнти, категорію та час приготування;</li>
+                    <li>рецепти відображаються у вигляді інформаційних карток;</li>
+                    <li>інтерфейс автоматично адаптується під різні розміри екрана.</li>
+                </ul>
+
+            </div>
+
+            <div id="tab4" class="tab">
+                <h2>Функціональні вимоги</h2>
+
+                <p>Система повинна:</p>
+
+                <ol>
+                    <li>Відображати головну сторінку вебзастосунку.</li>
+                    <li>Містити навігаційне меню.</li>
+                    <li>Підтримувати адаптивне бургер-меню.</li>
+                    <li>Дозволяти користувачу додавати нові рецепти.</li>
+                    <li>Відображати список рецептів.</li>
+                    <li>
+                    Показувати інформацію про рецепт:
+                    <ul>
+                        <li>назву;</li>
+                        <li>опис;</li>
+                        <li>інгредієнти;</li>
+                        <li>категорію;</li>
+                        <li>час приготування.</li>
+                    </ul>
+                    </li>
+                    <li>Забезпечувати адаптивне відображення контенту.</li>
+                    <li>Реалізовувати анімації та hover-ефекти.</li>
+                </ol>
+
+            </div>
+
+            <div id="tab5" class="tab">
+                 <h2>Нефункціональні вимоги</h2>
+
+                <p>Система повинна:</p>
+
+                <ol>
+                    <li>Коректно працювати у сучасних браузерах.</li>
+                    <li>Підтримувати адаптивний дизайн.</li>
+                    <li>Забезпечувати швидке завантаження сторінок.</li>
+                    <li>Мати зрозумілий та зручний інтерфейс.</li>
+                    <li>Використовувати семантичну HTML-розмітку.</li>
+                    <li>Бути масштабованою для подальшого розширення.</li>
+                    <li>Забезпечувати плавність анімацій та переходів.</li>
+                </ol>
+
+            </div>
+
+            <div id="tab6" class="tab">
+                <h2>Use-case діаграма</h2>
+                <ul>
+                    <li>Користувач</li>
+                </ul>
+
+                <h3>Основні сценарії взаємодії</h3>
+                <ul>
+                    <li>перегляд рецептів;</li>
+                    <li>додавання рецепта;</li>
+                    <li>навігація між розділами;</li>
+                    <li>використання бургер-меню на мобільних пристроях.</li>
+                </ul>
+
+                <h3>Опис діаграми</h3>
+                <p>
+                    Користувач взаємодіє із системою через вебінтерфейс.
+                    Він може переглядати рецепти, додавати нові записи
+                    та використовувати навігаційне меню для переходу
+                    між розділами сайту.
+                </p>
+                <img src="img/1/usecase.png" style="width:100%; height:auto;">
+            </div>
+
+            <div id="tab7" class="tab">
+                <h2>ER-діаграма системи</h2>
+
+                <h3>Основна сутність: Recipe</h3>
+
+                <h3>Атрибути</h3>
+                <ul>
+                    <li>id</li>
+                    <li>title</li>
+                    <li>description</li>
+                    <li>ingredients</li>
+                    <li>category</li>
+                    <li>cookingTime</li>
+                </ul>
+
+                <h3>Опис діаграми</h3>
+                <p>
+                    ER-діаграма описує структуру даних системи.
+                    Основною сутністю є рецепт, який містить основну
+                    інформацію про страву. Кожен рецепт має власні
+                    атрибути, необхідні для його відображення та зберігання.
+                </p>
+                <img src="img/1/ER.png" style="width:100%; height:auto;">
+            </div>
+
+            <div id="tab8" class="tab">
+                <h2>Опис структури інтерфейсу</h2>
+
+                    <h3>Header</h3>
+                    <p>
+                        У верхній частині сторінки розташовано header, який містить:
+                    </p>
+                    <ul>
+                        <li>логотип «Recipe Manager»;</li>
+                        <li>навігаційне меню;</li>
+                        <li>бургер-меню для мобільних пристроїв.</li>
+                    </ul>
+
+                    <h3>Main</h3>
+                    <p>Основний блок містить:</p>
+                    <ul>
+                        <li>інформаційний блок;</li>
+                        <li>форму додавання рецептів;</li>
+                        <li>список рецептів у вигляді карток.</li>
+                    </ul>
+
+                    <h3>Footer</h3>
+                    <p>
+                        У нижній частині сторінки розташований footer
+                        із контактною інформацією.
+                    </p>
+                    <img src="img/1/1.3.png" style="width:100%; height:auto;">
+                    <img src="img/1/1.4.png" style="width:100%; height:auto;">
+            </div>
+
+            <div id="tab9" class="tab">
+                 <h2>Адаптивність інтерфейсу</h2>
+
+                <p>Для реалізації адаптивного дизайну використано:</p>
+
+                <ul>
+                    <li>Flexbox;</li>
+                    <li>CSS Grid;</li>
+                    <li>media queries;</li>
+                    <li>відносні одиниці вимірювання;</li>
+                    <li>бургер-меню;</li>
+                    <li>анімації та hover-ефекти.</li>
+                </ul>
+
+                <p>
+                    Інтерфейс автоматично перебудовується залежно
+                    від ширини екрана:
+                </p>
+
+                <ul>
+                    <li>десктоп — декілька колонок;</li>
+                    <li>планшет — дві колонки;</li>
+                    <li>смартфон — одна колонка.</li>
+                </ul>
+                <img src="img/1/1.1.png" style="width:40%; height:auto;">
+                <img src="img/1/1.2.png" style="width:40%; height:auto;">
+            </div>
+
+            <div id="tab10" class="tab">
+                <h2>Висновки</h2>
+
+                <p>
+                Було реалізовано адаптивну навігацію, форму додавання рецептів, сітку контенту та анімаційні ефекти. Розроблений інтерфейс коректно відображається на різних типах пристроїв та відповідає сучасним вимогам веброзробки.
+                </p>
+
+                <p>
+                У результаті виконання лабораторної роботи було розроблено адаптивний вебзастосунок для керування рецептами. Під час роботи було закріплено навички використання HTML, CSS та JavaScript, створення адаптивних інтерфейсів, організації файлової структури проєкту та роботи з GitHub.
+                </p>
+
+            </div>
+
+            <div id="tab11" class="tab">
+                <h2>Короткий опис реалізації Node.js та Express.js</h2>
+
+                <p>
+                    У цій частині лабораторної роботи було створено серверний застосунок
+                    на платформі Node.js з використанням фреймворку Express.js.
+                    Сервер працює на порту 3000 та реалізує простий REST API
+                    для роботи зі списком студентів.
+                </p>
+
+                <h3>Структура проєкту</h3>
+                <pre><code>lab1.2/
+                ├── server.js
+                ├── package.json
+                ├── package-lock.json
+                └── node_modules/</code></pre>
+
+                <p>
+                    Файл <code>package.json</code> містить інформацію про проєкт,
+                    залежності та команду запуску:
+                </p>
+
+                <pre><code>{
+                "name": "lab1-rest-api",
+                "main": "server.js",
+                "scripts": {
+                    "start": "node server.js"
+                },
+                "dependencies": {
+                    "express": "^4.22.2"
+                }
+                }</code></pre>
+
+                <h3>Підключення Express.js</h3>
+
+                <p>
+                    Для створення сервера було підключено бібліотеку Express.js,
+                    задано порт роботи сервера та додано middleware для обробки JSON-даних.
+                </p>
+
+                <pre><code>const express = require("express");
+
+                const app = express();
+                const PORT = 3000;
+
+                app.use(express.json());</code></pre>
+
+                <h3>Головний маршрут</h3>
+
+                <p>
+                    Головний маршрут <code>GET /</code> повертає текстове повідомлення
+                    про успішну роботу сервера.
+                </p>
+
+                <pre><code>app.get("/", (req, res) => {
+                res.send("Hello from Node.js server");
+                });</code></pre>
+
+                <h3>Отримання списку студентів</h3>
+
+                <p>
+                    Маршрут <code>GET /students</code> повертає список студентів
+                    у форматі JSON.
+                </p>
+
+                <pre><code>app.get("/students", (req, res) => {
+                res.json(students);
+                });</code></pre>
+                <img src="img/1/1.6.png" style="width:100%; height:auto;">
+                <h3>Додавання студента</h3>
+
+                <p>
+                    Маршрут <code>POST /students</code> дозволяє додати нового студента.
+                    Дані передаються у тілі запиту у форматі JSON.
+                </p>
+
+                <pre><code>app.post("/students", (req, res) => {
+                const student = {
+                    id: students.length + 1,
+                    name: req.body.name,
+                    group: req.body.group
+                };
+
+                students.push(student);
+
+                res.status(201).json({
+                    message: "Student added",
+                    student: student
+                });
+                });</code></pre>
+                <img src="img/1/1.5.png" style="width:100%; height:auto;">
+                <h3>Оновлення студента</h3>
+
+                <p>
+                    Маршрут <code>PUT /students/:id</code> використовується для оновлення
+                    даних студента за його ідентифікатором.
+                </p>
+
+                <pre><code>app.put("/students/:id", (req, res) => {
+                const id = Number(req.params.id);
+                const student = students.find(s => s.id === id);
+
+                if (!student) {
+                    return res.status(404).json({
+                    message: "Student not found"
+                    });
+                }
+
+                student.name = req.body.name || student.name;
+                student.group = req.body.group || student.group;
+
+                res.json({
+                    message: "Student updated",
+                    student: student
+                });
+                });</code></pre>
+                <img src="img/1/1.7.png" style="width:100%; height:auto;">
+                <h3>Видалення студента</h3>
+
+                <p>
+                    Маршрут <code>DELETE /students/:id</code> видаляє студента зі списку.
+                </p>
+
+                <pre><code>app.delete("/students/:id", (req, res) => {
+                const id = Number(req.params.id);
+
+                students = students.filter(s => s.id !== id);
+
+                res.json({
+                    message: "Student deleted"
+                });
+                });</code></pre>
+                <img src="img/1/1.8.png" style="width:100%; height:auto;">
+                <h3>Запуск сервера</h3>
+
+                <p>
+                    Для запуску сервера використовується команда:
+                </p>
+
+                <pre><code>npm start</code></pre>
+
+                <p>
+                    Після запуску сервер доступний за адресою:
+                </p>
+
+                <pre><code>http://localhost:3000</code></pre>
+
+                <h3>Висновок</h3>
+
+                <p>
+                    У результаті роботи було створено REST API на Node.js та Express.js.
+                    Було реалізовано маршрути для отримання, додавання, оновлення
+                    та видалення студентів. Також було закріплено навички роботи
+                    з HTTP-методами GET, POST, PUT і DELETE.
+                </p>
+            </div>
+            
+
+        </div>
+    </div>
+
+    <script>
+        function openTab(id) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+
+            document.querySelectorAll('.side-menu a').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

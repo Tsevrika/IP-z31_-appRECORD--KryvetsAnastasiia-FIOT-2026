@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Звіти з лабораторних робіт</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="header-main">
+        ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. BACKEND
+
+        <div id="photo">
+            <img src="me.jpg" alt="Фото студентки">
+        </div>
+    </div>
+
+    <div class="sub-header">
+        Виконавець: студент групи ІП-з31 — <b>Кривець Анастасія</b>
+    </div>
+
+    <div class="top-buttons">
+        <a href="index.html">Посилання</a>
+        <a href="lab1.html">Лабораторна №1</a>
+        <a href="lab2.html">Лабораторна №2</a>
+        <a href="lab3.html">Лабораторна №3</a>
+        <a href="lab4.html">Лабораторна №4</a>
+        <a href="lab5.html">Лабораторна №5</a>
+        <a href="lab6.html">Лабораторна №6</a>
+    </div>
+
+    <div class="layout">
+
+        <div class="menu">
+            <a onclick="openTab('tab0')">Посилання</a>
+            <a onclick="openTab('tab1')">Тема та мета роботи</a>
+            <a onclick="openTab('tab2')">REST API</a>
+            <a onclick="openTab('tab3')">Swagger</a>
+            <a onclick="openTab('tab4')">CRUD-операції</a>
+            <a onclick="openTab('tab5')">Тестування API</a>
+            <a onclick="openTab('tab6')">Висновки</a>
+        </div>
+
+        <div class="content">
+            <div id="tab0" class="tab active">
+                <h3>Посилання:</h3>
+                            <ul>
+                                <p><a href="https://github.com/Tsevrika/IP-z31_WebBE-KryvetsAnnastasiia-FIOT-2026/tree/my/lab6">
+                                Репозиторій з лабораторною роботою
+                                </a></p>
+                                <p><a href="https://github.com/Tsevrika/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2026/lob/my/lab2.html">
+                                Звітний документ репозиторій
+                                </a></p>
+                                <p><a href="https://tsevrika.github.io/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2026/lab6.html">
+                                Звітний документ (live)
+                                </a></p>
+                            </ul>
+
+            </div>
+            <div id="tab1" class="tab">
+
+                <h2>Тема лабораторної роботи</h2>
+
+                <p>
+                    Документування API за допомогою Swagger.
+                    Деплой Node.js-додатку.
+                    Підсумковий проєкт: REST API з MySQL.
+                </p>
+
+                <h2>Мета роботи</h2>
+
+                <ul>
+                    <li>Навчитися створювати REST API.</li>
+                    <li>Підключити Swagger UI.</li>
+                    <li>Документувати endpoint-и.</li>
+                    <li>Реалізувати CRUD-операції.</li>
+                    <li>Виконати тестування API.</li>
+                    <li>Ознайомитися з деплоєм Node.js-додатків.</li>
+                </ul>
+
+            </div>
+
+            <div id="tab2" class="tab">
+
+                <h2>REST API</h2>
+
+                <p>
+                    REST API — це архітектурний стиль взаємодії клієнта та сервера.
+                    Для роботи використовуються HTTP-запити.
+                </p>
+
+                <table>
+                    <tr>
+                        <th>Метод</th>
+                        <th>Призначення</th>
+                    </tr>
+
+                    <tr>
+                        <td>GET</td>
+                        <td>Отримання даних</td>
+                    </tr>
+
+                    <tr>
+                        <td>POST</td>
+                        <td>Створення даних</td>
+                    </tr>
+
+                    <tr>
+                        <td>PUT</td>
+                        <td>Оновлення даних</td>
+                    </tr>
+
+                    <tr>
+                        <td>DELETE</td>
+                        <td>Видалення даних</td>
+                    </tr>
+                </table>
+
+            </div>
+
+            <div id="tab3" class="tab">
+
+                <h2>Swagger UI</h2>
+
+                <p>
+                    Swagger використовується для автоматичного створення
+                    документації REST API.
+                </p>
+
+                <h3>Встановлення пакетів</h3>
+
+    <pre>
+    npm install swagger-ui-express swagger-jsdoc
+    </pre>
+
+                <h3>Підключення Swagger</h3>
+
+    <pre>
+    const swaggerUi = require('swagger-ui-express');
+    const swaggerJsdoc = require('swagger-jsdoc');
+
+    const options = {
+        definition: {
+            openapi: '3.0.0',
+            info: {
+                title: 'Users API',
+                version: '1.0.0',
+            },
+        },
+        apis: ['./app.js'],
+    };
+
+    const swaggerSpec = swaggerJsdoc(options);
+
+    app.use('/api-docs',
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerSpec));
+    </pre>
+
+            </div>
+
+            <div id="tab4" class="tab">
+
+                <h2>CRUD-операції</h2>
+
+                <table>
+
+                    <tr>
+                        <th>Метод</th>
+                        <th>Endpoint</th>
+                        <th>Опис</th>
+                    </tr>
+
+                    <tr>
+                        <td>GET</td>
+                        <td>/users</td>
+                        <td>Отримати всіх користувачів</td>
+                    </tr>
+
+                    <tr>
+                        <td>GET</td>
+                        <td>/users/:id</td>
+                        <td>Отримати користувача</td>
+                    </tr>
+
+                    <tr>
+                        <td>POST</td>
+                        <td>/users</td>
+                        <td>Створити користувача</td>
+                    </tr>
+
+                    <tr>
+                        <td>DELETE</td>
+                        <td>/users/:id</td>
+                        <td>Видалити користувача</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <div id="tab5" class="tab">
+
+                <h2>Тестування API</h2>
+
+                <p>
+                    Після запуску сервера Swagger UI доступний за адресою:
+                </p>
+
+    <pre>
+    http://localhost:3000/api-docs
+    </pre>
+
+                <p>
+                    Через Swagger UI було протестовано:
+                </p>
+
+                <ul>
+                    <li>GET-запити</li>
+                    <li>POST-запити</li>
+                    <li>DELETE-запити</li>
+                    <li>JSON-відповіді сервера</li>
+                </ul>
+
+            </div>
+
+            <div id="tab6" class="tab">
+
+                <h2>Висновки</h2>
+
+                <p>
+                    У ході виконання лабораторної роботи було створено
+                    REST API на Node.js та Express.
+                    Було реалізовано CRUD-операції,
+                    інтегровано Swagger UI,
+                    створено документацію endpoint-ів
+                    та виконано тестування API.
+                </p>
+
+                <p>
+                    Також було отримано навички деплою
+                    Node.js-застосунків та роботи з MySQL.
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function openTab(id) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+
+            document.querySelectorAll('.side-menu a').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Звіти з лабораторних робіт</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="header-main">
+        ЗВІТИ З ЛАБОРАТОРНИХ РОБІТ<br>WEB-ОРІЄНТОВАНІ ТЕХНОЛОГІЇ. BACKEND
+
+        <div id="photo">
+            <img src="me.jpg" alt="Фото студентки">
+        </div>
+    </div>
+
+    <div class="sub-header">
+        Виконавець: студент групи ІП-з31 — <b>Кривець Анастасія</b>
+    </div>
+
+    <div class="top-buttons">
+        <a href="index.html">Посилання</a>
+        <a href="lab1.html">Лабораторна №1</a>
+        <a href="lab2.html">Лабораторна №2</a>
+        <a href="lab3.html">Лабораторна №3</a>
+        <a href="lab4.html">Лабораторна №4</a>
+        <a href="lab5.html">Лабораторна №5</a>
+        <a href="lab6.html">Лабораторна №6</a>
+    </div>
+
+    <div class="layout">
+
+        <div class="menu">
+            <a onclick="openTab('tab0')">Посилання</a>
+            <a onclick="openTab('tab1')">Мета роботи</a>
+            <a onclick="openTab('tab2', this)">Створення базового сервера</a>
+            <a onclick="openTab('tab3', this)">Підключення Express.js</a>
+            <a onclick="openTab('tab4', this)">Логування HTTP-запитів (Morgan)</a>
+            <a onclick="openTab('tab5', this)">Файлове логування через Winston</a>
+            <a onclick="openTab('tab6', this)">Логування помилок</a>
+            <a onclick="openTab('tab7', this)">Middleware для вимірювання часу відповіді</a>
+            <a onclick="openTab('tab8', this)">Завантаження одного файлу (Multer)</a>
+            <a onclick="openTab('tab9', this)">Завантаження кількох файлів</a>
+            <a onclick="openTab('tab10', this)">Валідація типу та розміру файлів</a>
+            <a onclick="openTab('tab11', this)">Endpoint /status</a>
+            <a onclick="openTab('tab12', this)">Моніторинг пам’яті та uptime</a>
+            <a onclick="openTab('tab13', this)">PM2 та моніторинг процесів</a>
+            <a onclick="openTab('tab14', this)">Результати тестування</a>
+            <a onclick="openTab('tab15', this)">Висновок</a>
+        </div>
+
+        <div class="content">
+            <div id="tab0" class="tab active">
+                <h3>Посилання:</h3>
+                            <ul>
+                                <p><a href="https://github.com/Tsevrika/IP-z31_WebBE-KryvetsAnnastasiia-FIOT-2026/tree/my/lab4">
+                                Репозиторій з лабораторною роботою
+                                </a></p>
+                                <p><a href="https://github.com/Tsevrika/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2026/blob/my/lab4.html">
+                                Звітний документ репозиторій
+                                </a></p>
+                                <p><a href="https://tsevrika.github.io/IP-z31_-appRECORD--KryvetsAnastasiia-FIOT-2026/lab4.html">
+                                Звітний документ (live)
+                                </a></p>
+                            </ul>
+
+            </div>
+            <div id="tab1" class="tab active">
+                <h2>Мета роботи</h2>
+
+                <p>
+                    Ознайомитися з розширеними можливостями
+                    Node.js-додатків:
+                </p>
+
+                <ul>
+                    <li>логуванням HTTP-запитів;</li>
+                    <li>файловим логуванням подій;</li>
+                    <li>обробкою помилок;</li>
+                    <li>завантаженням файлів;</li>
+                    <li>моніторингом продуктивності сервера.</li>
+                </ul>
+            </div>
+
+            <div id="tab2" class="tab">
+                <h2>Створення базового сервера</h2>
+
+        <pre>
+        const express = require('express');
+        const app = express();
+
+        app.get('/', (req, res) => {
+            res.send('Server is running');
+        });
+
+        app.listen(3000, () => {
+            console.log('Server started');
+        });
+        </pre>
+
+            </div>
+
+            <div id="tab3" class="tab">
+                <h2>Підключення Express.js</h2>
+
+                <p>
+                    Для створення серверного застосунку
+                    було використано фреймворк Express.js.
+                </p>
+
+        <pre>
+        npm install express
+        </pre>
+
+            </div>
+
+            <div id="tab4" class="tab">
+                <h2>Логування HTTP-запитів (Morgan)</h2>
+
+        <pre>
+        const morgan = require('morgan');
+
+        app.use(morgan('combined'));
+        </pre>
+
+                <p>
+                    Morgan використовується для
+                    автоматичного логування HTTP-запитів.
+                </p>
+            </div>
+
+            <div id="tab5" class="tab">
+                <h2>Файлове логування через Winston</h2>
+
+        <pre>
+        const winston = require('winston');
+
+        const logger = winston.createLogger({
+            level: 'info',
+            transports: [
+                new winston.transports.File({
+                    filename: 'app.log'
+                })
+            ]
+        });
+        </pre>
+
+                <p>
+                    Winston дозволяє записувати
+                    логи у файл app.log.
+                </p>
+            </div>
+
+            <div id="tab6" class="tab">
+                <h2>Логування помилок</h2>
+
+        <pre>
+        app.use((err, req, res, next) => {
+
+            logger.error(err.message);
+
+            res.status(500).json({
+                error: 'Server Error'
+            });
+        });
+        </pre>
+
+                <p>
+                    Middleware виконує логування помилок
+                    та повертає JSON-відповідь клієнту.
+                </p>
+            </div>
+
+            <div id="tab7" class="tab">
+                <h2>Middleware для вимірювання часу відповіді</h2>
+
+        <pre>
+        app.use((req, res, next) => {
+
+            const start = Date.now();
+
+            res.on('finish', () => {
+
+                const duration = Date.now() - start;
+
+                console.log(
+                    `${req.method} ${req.url} - ${duration}ms`
+                );
+            });
+
+            next();
+        });
+        </pre>
+
+                <p>
+                    Реалізовано вимірювання часу
+                    обробки кожного HTTP-запиту.
+                </p>
+            </div>
+
+            <div id="tab8" class="tab">
+                <h2>Завантаження одного файлу</h2>
+
+        <pre>
+        const multer = require('multer');
+
+        const upload = multer({
+            dest: 'uploads/'
+        });
+
+        app.post('/upload',
+            upload.single('file'),
+            (req, res) => {
+
+            res.send('File uploaded');
+        });
+        </pre>
+
+            </div>
+
+            <div id="tab9" class="tab">
+                <h2>Завантаження кількох файлів</h2>
+
+        <pre>
+        app.post('/upload-multiple',
+            upload.array('files', 5),
+            (req, res) => {
+
+            res.send('Files uploaded');
+        });
+        </pre>
+
+                <p>
+                    Реалізовано підтримку
+                    завантаження декількох файлів.
+                </p>
+            </div>
+
+            <div id="tab10" class="tab">
+                <h2>Валідація типу та розміру файлів</h2>
+
+        <pre>
+        const upload = multer({
+
+            dest: 'uploads/',
+
+            limits: {
+                fileSize: 1024 * 1024
+            }
+        });
+        </pre>
+
+                <p>
+                    Додано перевірку
+                    максимального розміру файлу.
+                </p>
+            </div>
+
+            <div id="tab11" class="tab">
+                <h2>Endpoint /status</h2>
+
+        <pre>
+        app.get('/status', (req, res) => {
+
+            const memoryUsage = process.memoryUsage();
+            const uptime = process.uptime();
+
+            res.json({
+                uptime,
+                memoryUsage
+            });
+        });
+        </pre>
+
+                <p>
+                    Endpoint повертає інформацію
+                    про стан сервера.
+                </p>
+            </div>
+
+            <div id="tab12" class="tab">
+                <h2>Моніторинг пам’яті та uptime</h2>
+
+        <pre>
+        const memory = process.memoryUsage();
+
+        console.log(memory);
+
+        const uptime = process.uptime();
+
+        console.log(uptime);
+        </pre>
+
+                <p>
+                    Для моніторингу використано
+                    вбудований модуль process.
+                </p>
+            </div>
+
+            <div id="tab13" class="tab">
+                <h2>PM2 та моніторинг процесів</h2>
+
+        <pre>
+        npm install -g pm2
+
+        pm2 start app.js
+
+        pm2 monit
+        </pre>
+
+                <p>
+                    PM2 використовується для
+                    керування процесами Node.js.
+                </p>
+            </div>
+
+            <div id="tab14" class="tab">
+                <h2>Результати тестування</h2>
+
+                <ul>
+                    <li>сервер успішно запускається;</li>
+                    <li>логування працює коректно;</li>
+                    <li>файли завантажуються у папку uploads;</li>
+                    <li>endpoint /status повертає JSON;</li>
+                    <li>PM2 виконує моніторинг процесу.</li>
+                </ul>
+
+            </div>
+
+            <div id="tab15" class="tab">
+                <h2>Висновок</h2>
+
+                <p>
+                    Під час виконання лабораторної роботи
+                    було реалізовано серверний застосунок
+                    Node.js із підтримкою:
+                </p>
+
+                <ul>
+                    <li>логування HTTP-запитів;</li>
+                    <li>файлового логування;</li>
+                    <li>завантаження файлів;</li>
+                    <li>обробки помилок;</li>
+                    <li>моніторингу продуктивності.</li>
+                </ul>
+
+                <p>
+                    Отримано практичні навички роботи
+                    з Express.js, Morgan, Winston,
+                    Multer та PM2.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function openTab(id) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+
+            document.querySelectorAll('.side-menu a').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
